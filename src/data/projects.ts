@@ -55,37 +55,7 @@ export const projects: Project[] = [
       'Web Speech API',
       'Docker',
       'Google Cloud Run',
-      'GCP'
-    ],
-    features: [
-      'AI personas with difficulty levels',
-      'Voice recognition and TTS',
-      'Real-time evaluation and scoring',
-      'Customizable scenarios and criteria',
-      'Country/culture context support',
-      'Responsive design',
-      'Cloud deployed (GCP)',
-      'Microphone permission handling',
-      'Enhanced user feedback during speech'
-    ],
-  // Local screenshots placed in src/assets/pro1
-  image: 'pro1/pro1s1.PNG',
-  gallery: ['pro1/pro1s2.PNG', 'pro1/pro1s3.PNG', 'pro1/pro1s4.PNG'],
-    liveUrl: 'https://ai-persona-simulator-85939737092.us-central1.run.app',
-    githubUrl: 'https://github.com/Mad-marketing-git/ai-persona-simulator',
-    tags: ['AI', 'Voice', 'Training', 'Cloud', 'GCP']
-  },
-  {
-    id: 2,
-    title: 'KPI Dashboard',
-    description: 'Web application to track and visualize KPIs with auth, CRUD, charts, export, and role-based access.',
-    fullDescription:
-      'A KPI Dashboard designed to manage and visualize Key Performance Indicators with modules like Admissions and Visa. Built with ASP.NET Core and EF Core, it includes authentication, role-based access, data management, reporting, and a comprehensive dashboard.',
-    techStack: [
-      'ASP.NET Core',
-      'Entity Framework Core',
-      'SQL Server',
-      'Bootstrap',
+
       'jQuery',
       'Chart.js'
     ],
@@ -122,6 +92,67 @@ export const projects: Project[] = [
     // liveUrl: 'https://your-live-url',
     githubUrl: 'https://github.com/Mad-marketing-git/FinTrack',
     tags: ['AI', 'Gemini', 'Scaffold']
+  },
+  {
+    id: 4,
+    title: 'EduConnect',
+    description: 'A modern online learning platform for interactive courses, quizzes, and progress tracking.',
+    fullDescription:
+      'EduConnect is a full-featured online learning platform that enables educators to create interactive courses, manage quizzes, and track student progress. It features real-time chat, video lessons, and a responsive design for all devices.',
+    techStack: [
+      'React',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'Socket.io',
+      'Tailwind CSS',
+      'JWT Auth'
+    ],
+    features: [
+      'Course creation and management',
+      'Interactive quizzes and auto-grading',
+      'Student progress tracking',
+      'Real-time chat and Q&A',
+      'Video lessons',
+      'Responsive/mobile-first design',
+      'Secure authentication'
+    ],
+    image: 'pro4/pro4s1.PNG',
+    gallery: ['pro4/pro4s2.PNG', 'pro4/pro4s3.PNG', 'pro4/pro4s4.PNG'],
+    // liveUrl: 'https://your-live-url',
+    // githubUrl: 'https://github.com/your-username/educonnect',
+    tags: ['EdTech', 'Learning', 'Realtime', 'Platform']
+  },
+  {
+    id: 4,
+    title: 'Simpala HR',
+    description: 'Comprehensive HR system with modular documentation, roadmap, and business requirements.',
+    fullDescription:
+      'Simpala HR is a robust HR management system for Sri Lankan businesses, featuring a detailed documentation suite: roadmap, technical specs, solution architecture, testing strategy, user personas, and compliance with local labor law. The project emphasizes transparency, modularity, and best practices in documentation and development.',
+    techStack: [
+      'TypeScript',
+      'Node.js',
+      'Modern Documentation Practices',
+      'CI/CD',
+      'Modular Architecture'
+    ],
+    features: [
+      'Comprehensive documentation index',
+      'Roadmap-driven development',
+      'Technical and solution architecture docs',
+      'Testing strategy and coverage',
+      'User personas and business requirements',
+      'Compliance with Sri Lankan labor law',
+      'Weekly project status updates',
+      'Clear document lifecycle and archiving',
+      'Contribution guidelines for docs'
+    ],
+    image: 'pro4/pro4s1.PNG',
+    gallery: ['pro4/pro4s2.PNG', 'pro4/pro4s3.PNG', 'pro4/pro4s4.PNG'],
+    // Add these when available
+    // liveUrl: 'https://your-live-url',
+    // githubUrl: 'https://github.com/your-username/simpala-hr',
+    tags: ['HR', 'Documentation', 'Roadmap', 'Compliance']
   }
 ];
 
