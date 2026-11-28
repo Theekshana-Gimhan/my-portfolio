@@ -1,3 +1,4 @@
+import { focusAreas, navItems, socialLinks } from '../../../data/profile';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -32,24 +33,20 @@ export default function Footer() {
         <div className="grid lg:grid-cols-3 gap-12 items-start">
           {/* Brand & Description */}
           <div className="animate-on-scroll opacity-0 translate-y-4 transition-all duration-1000">
-            <div className="text-2xl font-bold font-[\'Inter\'] text-[#D8ECF8] mb-4">
+            <div className="text-2xl font-bold font-['Inter'] text-[#D8ECF8] mb-4">
               Theekshana Gimhan
             </div>
-            <p className="text-white/60 leading-relaxed font-[\'Inter\'] mb-6">
-              Creative developer crafting immersive digital experiences through innovative web technologies and stunning 3D design.
+            <p className="text-white/60 leading-relaxed font-['Inter'] mb-6">
+              Engineering lead at MADLABS, building and running multi-tenant SaaS products on Google Cloud.
             </p>
             <div className="flex space-x-4">
-              {[
-                { icon: 'ph ph-envelope', link: 'mailto:theekshana@example.com' },
-                { icon: 'ph ph-linkedin-logo', link: 'https://linkedin.com' },
-                { icon: 'ph ph-github-logo', link: 'https://github.com' },
-                { icon: 'ph ph-twitter-logo', link: 'https://twitter.com' }
-              ].map((social, index) => (
+              {socialLinks.map((social) => (
                 <a
-                  key={index}
-                  href={social.link}
+                  key={social.name}
+                  href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={social.name}
                   className="w-10 h-10 bg-white/5 border border-white/20 rounded-lg flex items-center justify-center hover:border-[#D8ECF8]/40 hover:bg-[#D8ECF8]/10 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
                 >
                   <i className={`${social.icon} text-[#D8ECF8] text-lg`}></i>
@@ -60,19 +57,13 @@ export default function Footer() {
 
           {/* Navigation Links */}
           <div className="animate-on-scroll opacity-0 translate-y-4 transition-all duration-1000 delay-200">
-            <h4 className="text-white font-semibold font-[\'Inter\'] mb-6">Quick Links</h4>
+            <h4 className="text-white font-semibold font-['Inter'] mb-6">Quick Links</h4>
             <nav className="space-y-3">
-              {[
-                { label: 'Home', id: 'hero' },
-                { label: 'About', id: 'about' },
-                { label: 'Projects', id: 'projects' },
-                { label: 'Gallery', id: 'gallery' },
-                { label: 'Contact', id: 'contact' }
-              ].map((item) => (
+              {navItems.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="block text-white/60 hover:text-[#D8ECF8] transition-colors duration-300 cursor-pointer font-[\'Inter\'] text-left"
+                  className="block text-white/60 hover:text-[#D8ECF8] transition-colors duration-300 cursor-pointer font-['Inter'] text-left"
                 >
                   {item.label}
                 </button>
@@ -82,18 +73,11 @@ export default function Footer() {
 
           {/* Services/Skills */}
           <div className="animate-on-scroll opacity-0 translate-y-4 transition-all duration-1000 delay-400">
-            <h4 className="text-white font-semibold font-[\'Inter\'] mb-6">Services</h4>
+            <h4 className="text-white font-semibold font-['Inter'] mb-6">Focus Areas</h4>
             <div className="space-y-3">
-              {[
-                'Web Development',
-                '3D Design & Animation',
-                'UI/UX Design',
-                'E-commerce Solutions',
-                'Mobile Applications',
-                'Consultation & Strategy'
-              ].map((service) => (
-                <div key={service} className="text-white/60 font-[\'Inter\']">
-                  {service}
+              {focusAreas.map((area) => (
+                <div key={area} className="text-white/60 font-['Inter']">
+                  {area}
                 </div>
               ))}
             </div>
@@ -103,8 +87,8 @@ export default function Footer() {
         {/* Bottom Section */}
         <div className="border-t border-white/10 mt-12 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div className="text-white/40 text-sm font-[\'Inter\']">
-              {currentYear} Theekshana Gimhan. All rights reserved.
+            <div className="text-white/40 text-sm font-['Inter']">
+              © {currentYear} Theekshana Gimhan. All rights reserved.
             </div>
 
             {/* Back to Top Button */}
@@ -112,7 +96,7 @@ export default function Footer() {
               onClick={scrollToTop}
               className="group flex items-center space-x-2 px-6 py-2 bg-white/5 border border-white/20 rounded-full hover:border-[#D8ECF8]/40 hover:bg-[#D8ECF8]/10 transition-all duration-300 cursor-pointer"
             >
-              <span className="text-[#D8ECF8] text-sm font-[\'Inter\']">Back to Top</span>
+              <span className="text-[#D8ECF8] text-sm font-['Inter']">Back to Top</span>
               <i className="ph ph-arrow-up text-[#D8ECF8] group-hover:-translate-y-1 transition-transform duration-300"></i>
             </button>
           </div>

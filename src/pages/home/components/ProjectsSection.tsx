@@ -100,10 +100,10 @@ export default function ProjectsSection() {
           Uses scroll-triggered animation with translate-y-10 starting state.
         */}
         <div className="text-center mb-16 animate-on-scroll opacity-0 translate-y-10 transition-all duration-1000">
-          <div className="text-[#D8ECF8]/60 text-sm font-[\'Inter\'] tracking-wider mb-4">
+          <div className="text-[#D8ECF8]/60 text-sm font-['Inter'] tracking-wider mb-4">
             PORTFOLIO
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold font-[\'Inter\'] bg-gradient-to-r from-white to-[#D8ECF8] bg-clip-text text-transparent">
+          <h2 className="text-4xl lg:text-5xl font-bold font-['Inter'] bg-gradient-to-r from-white to-[#D8ECF8] bg-clip-text text-transparent">
             Featured Projects
           </h2>
         </div>
@@ -162,7 +162,9 @@ export default function ProjectsSection() {
                       <div className="w-full h-80 bg-gradient-to-br from-[#0b0e1a] to-[#101528] flex items-center justify-center text-center">
                         <div>
                           <div className="text-[#D8ECF8] text-2xl font-bold font-['Inter']">{project.title}</div>
-                          <div className="text-white/50 mt-2">Screenshot coming soon</div>
+                          {project.placeholderNote && (
+                            <div className="text-white/50 mt-2">{project.placeholderNote}</div>
+                          )}
                         </div>
                       </div>
                     )}
@@ -185,17 +187,17 @@ export default function ProjectsSection() {
                 }`}
               >
                 {/* Project metadata and numbering */}
-                <div className="text-[#D8ECF8]/60 text-sm font-[\'Inter\'] tracking-wider mb-4">
+                <div className="text-[#D8ECF8]/60 text-sm font-['Inter'] tracking-wider mb-4">
                   PROJECT {String(index + 1).padStart(2, '0')} {/* Zero-padded numbering (01, 02, etc.) */}
                 </div>
                 
                 {/* Project title with responsive typography */}
-                <h3 className="text-3xl lg:text-4xl font-bold font-[\'Inter\'] mb-6 text-white">
+                <h3 className="text-3xl lg:text-4xl font-bold font-['Inter'] mb-6 text-white">
                   {project.title}
                 </h3>
                 
                 {/* Project description with readability-focused styling */}
-                <p className="text-white/70 text-lg leading-relaxed mb-8 font-[\'Inter\']">
+                <p className="text-white/70 text-lg leading-relaxed mb-8 font-['Inter']">
                   {project.description}
                 </p>
 
@@ -209,7 +211,7 @@ export default function ProjectsSection() {
                   {project.techStack.map((tech, techIndex) => (
                     <span
                       key={techIndex}
-                      className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm font-[\'Inter\'] text-[#D8ECF8]/80 hover:border-[#D8ECF8]/30 hover:bg-[#D8ECF8]/5 transition-all duration-300"
+                      className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm font-['Inter'] text-[#D8ECF8]/80 hover:border-[#D8ECF8]/30 hover:bg-[#D8ECF8]/5 transition-all duration-300"
                     >
                       {tech}
                     </span>
@@ -224,7 +226,7 @@ export default function ProjectsSection() {
                 */}
                 <button
                   onClick={() => openProjectModal(project)}
-                  className="group relative px-8 py-3 bg-gradient-to-r from-[#D8ECF8]/20 to-[#D8ECF8]/10 border border-[#D8ECF8]/30 rounded-full font-[\'Inter\'] text-[#D8ECF8] hover:from-[#D8ECF8]/30 hover:to-[#D8ECF8]/20 hover:border-[#D8ECF8]/50 hover:shadow-lg hover:shadow-[#D8ECF8]/10 transition-all duration-300 cursor-pointer whitespace-nowrap"
+                  className="group relative px-8 py-3 bg-gradient-to-r from-[#D8ECF8]/20 to-[#D8ECF8]/10 border border-[#D8ECF8]/30 rounded-full font-['Inter'] text-[#D8ECF8] hover:from-[#D8ECF8]/30 hover:to-[#D8ECF8]/20 hover:border-[#D8ECF8]/50 hover:shadow-lg hover:shadow-[#D8ECF8]/10 transition-all duration-300 cursor-pointer whitespace-nowrap"
                 >
                   <span className="relative z-10 flex items-center space-x-2">
                     <span>View Project</span>
@@ -286,13 +288,13 @@ export default function ProjectsSection() {
                 Uses the fullDescription field for more comprehensive information.
               */}
               <div className="mb-8">
-                <div className="text-[#D8ECF8]/60 text-sm font-[\'Inter\'] tracking-wider mb-4">
+                <div className="text-[#D8ECF8]/60 text-sm font-['Inter'] tracking-wider mb-4">
                   PROJECT DETAILS
                 </div>
-                <h2 className="text-4xl md:text-5xl font-bold font-[\'Inter\'] text-white mb-6">
+                <h2 className="text-4xl md:text-5xl font-bold font-['Inter'] text-white mb-6">
                   {selectedProject.title}
                 </h2>
-                <p className="text-white/70 text-lg leading-relaxed font-[\'Inter\'] max-w-3xl">
+                <p className="text-white/70 text-lg leading-relaxed font-['Inter'] max-w-3xl">
                   {selectedProject.fullDescription}
                 </p>
               </div>
@@ -303,22 +305,16 @@ export default function ProjectsSection() {
                 Large hero image for the project displayed prominently in the modal.
                 Fixed height with object-cover for consistent display across projects.
               */}
-              <div className="mb-8 relative overflow-hidden rounded-2xl border border-[#D8ECF8]/20">
-                {resolveImage(selectedProject.image) ? (
+              {/* Projects without public screenshots skip the image area entirely */}
+              {resolveImage(selectedProject.image) && (
+                <div className="mb-8 relative overflow-hidden rounded-2xl border border-[#D8ECF8]/20">
                   <img
                     src={resolveImage(selectedProject.image)}
                     alt={selectedProject.title}
                     className="w-full h-96 object-cover object-top"
                   />
-                ) : (
-                  <div className="w-full h-96 bg-gradient-to-br from-[#0b0e1a] to-[#101528] flex items-center justify-center text-center">
-                    <div>
-                      <div className="text-[#D8ECF8] text-3xl font-bold font-['Inter']">{selectedProject.title}</div>
-                      <div className="text-white/50 mt-2">Gallery coming soon</div>
-                    </div>
-                  </div>
-                )}
-              </div>
+                </div>
+              )}
 
               {/* 
                 Project Gallery Grid
@@ -327,6 +323,7 @@ export default function ProjectsSection() {
                 Each image is clickable and includes hover scaling effects.
                 Future enhancement: Could implement lightbox functionality.
               */}
+              {(selectedProject.gallery ?? []).length > 0 && (
               <div className="grid md:grid-cols-3 gap-4 mb-8">
                 {(selectedProject.gallery ?? []).map((image: string, index: number) => (
                   <div key={index} className="relative overflow-hidden rounded-xl border border-white/10 hover:border-[#D8ECF8]/30 transition-all duration-300 cursor-pointer">
@@ -344,6 +341,7 @@ export default function ProjectsSection() {
                   </div>
                 ))}
               </div>
+              )}
 
               <div className="grid lg:grid-cols-2 gap-8">
                 {/* 
@@ -353,13 +351,13 @@ export default function ProjectsSection() {
                   Each feature uses a circular bullet point with brand color.
                 */}
                 <div>
-                  <h3 className="text-2xl font-bold font-[\'Inter\'] text-white mb-6">Key Features</h3>
+                  <h3 className="text-2xl font-bold font-['Inter'] text-white mb-6">Key Features</h3>
                   <div className="space-y-3">
                     {selectedProject.features.map((feature: string, index: number) => (
                       <div key={index} className="flex items-center space-x-3">
                         {/* Brand-colored bullet point */}
                         <div className="w-2 h-2 bg-[#D8ECF8] rounded-full"></div>
-                        <span className="text-white/80 font-[\'Inter\']">{feature}</span>
+                        <span className="text-white/80 font-['Inter']">{feature}</span>
                       </div>
                     ))}
                   </div>
@@ -372,14 +370,14 @@ export default function ProjectsSection() {
                   Includes live demo and source code links with distinct styling.
                 */}
                 <div>
-                  <h3 className="text-2xl font-bold font-[\'Inter\'] text-white mb-6">Technology Stack</h3>
+                  <h3 className="text-2xl font-bold font-['Inter'] text-white mb-6">Technology Stack</h3>
                   
                   {/* Tech stack badges with enhanced styling for modal context */}
                   <div className="flex flex-wrap gap-3 mb-8">
                     {selectedProject.techStack.map((tech: string, index: number) => (
                       <span
                         key={index}
-                        className="px-4 py-2 bg-[#D8ECF8]/10 border border-[#D8ECF8]/30 rounded-full text-sm font-[\'Inter\'] text-[#D8ECF8]"
+                        className="px-4 py-2 bg-[#D8ECF8]/10 border border-[#D8ECF8]/30 rounded-full text-sm font-['Inter'] text-[#D8ECF8]"
                       >
                         {tech}
                       </span>
@@ -400,7 +398,7 @@ export default function ProjectsSection() {
                         href={selectedProject.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer" /* Security best practice for external links */
-                        className="w-full flex items-center justify-center space-x-2 px-6 py-3 bg-gradient-to-r from-[#D8ECF8]/20 to-[#D8ECF8]/10 border border-[#D8ECF8]/30 rounded-xl font-[\'Inter\'] text-[#D8ECF8] hover:from-[#D8ECF8]/30 hover:to-[#D8ECF8]/20 hover:border-[#D8ECF8]/50 transition-all duration-300 cursor-pointer whitespace-nowrap"
+                        className="w-full flex items-center justify-center space-x-2 px-6 py-3 bg-gradient-to-r from-[#D8ECF8]/20 to-[#D8ECF8]/10 border border-[#D8ECF8]/30 rounded-xl font-['Inter'] text-[#D8ECF8] hover:from-[#D8ECF8]/30 hover:to-[#D8ECF8]/20 hover:border-[#D8ECF8]/50 transition-all duration-300 cursor-pointer whitespace-nowrap"
                       >
                         <i className="ph ph-globe text-lg"></i>
                         <span>View Live Demo</span>
@@ -413,7 +411,7 @@ export default function ProjectsSection() {
                         href={selectedProject.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full flex items-center justify-center space-x-2 px-6 py-3 bg-white/5 border border-white/20 rounded-xl font-[\'Inter\'] text-white hover:border-[#D8ECF8]/30 hover:bg-[#D8ECF8]/5 transition-all duration-300 cursor-pointer whitespace-nowrap"
+                        className="w-full flex items-center justify-center space-x-2 px-6 py-3 bg-white/5 border border-white/20 rounded-xl font-['Inter'] text-white hover:border-[#D8ECF8]/30 hover:bg-[#D8ECF8]/5 transition-all duration-300 cursor-pointer whitespace-nowrap"
                       >
                         <i className="ph ph-github-logo text-lg"></i>
                         <span>View Source Code</span>

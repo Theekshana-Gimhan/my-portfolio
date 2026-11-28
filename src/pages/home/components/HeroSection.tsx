@@ -23,7 +23,7 @@
 
   // Scrolls to the next logical section (used by the small mobile CTA)
   const scrollToNext = () => {
-    const nextSection = document.getElementById('about') || document.getElementById('projects') || document.getElementById('gallery') || document.getElementById('contact');
+    const nextSection = document.getElementById('about') || document.getElementById('projects') || document.getElementById('contact');
     if (nextSection) {
       nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -59,11 +59,12 @@
       </div>
 
       {/* Desktop Hero Text - Left side */}
-      <div className="absolute inset-y-0 left-0 flex-col justify-center items-start hidden sm:flex z-25 pl-12 lg:pl-24">
+      <div className="absolute inset-y-0 left-0 flex-col justify-center items-start hidden sm:flex z-[25] pl-12 lg:pl-24">
         <div className="text-left max-w-md bg-black/40 backdrop-blur-sm rounded-2xl p-8 mt-auto mb-auto">
-          <h2 className="text-5xl font-bold font-['Inter'] text-white mb-3 leading-tight whitespace-nowrap">Solution Engineer</h2>
-          <h2 className="text-5xl font-bold font-['Inter'] mb-4 leading-tight bg-gradient-to-r from-[#1de9b6] via-[#00bcd4] to-[#1976d2] text-transparent bg-clip-text">& AI Developer</h2>
-          <p className="text-2xl text-white/80 font-['Inter'] leading-relaxed">Transforming business needs into intelligent, scalable software</p>
+          <h1 className="text-lg font-semibold font-['Inter'] text-[#D8ECF8]/80 mb-4">Theekshana Gimhan</h1>
+          <h2 className="text-5xl font-bold font-['Inter'] text-white mb-3 leading-tight whitespace-nowrap">Engineering Lead</h2>
+          <h2 className="text-5xl font-bold font-['Inter'] mb-4 leading-tight bg-gradient-to-r from-[#1de9b6] via-[#00bcd4] to-[#1976d2] text-transparent bg-clip-text">SaaS &amp; Cloud</h2>
+          <p className="text-2xl text-white/80 font-['Inter'] leading-relaxed">I build and run multi-tenant SaaS products, from architecture to production.</p>
           <div className="mt-6">
             <button
               onClick={scrollToContact}
@@ -107,19 +108,19 @@
       </div>
 
       {/* Subtle overlay for text readability - non-interactive areas only */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-15 pointer-events-none"></div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-[15] pointer-events-none"></div>
 
       {/* Mobile Hero Content - Top positioned */}
-      <div className="absolute top-0 left-0 right-0 flex flex-col justify-start items-center z-25 sm:hidden pt-20 px-4">
+      <div className="absolute top-0 left-0 right-0 flex flex-col justify-start items-center z-[25] sm:hidden pt-20 pointer-events-none px-4">
         <div className="text-center max-w-sm bg-black/40 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
           <h1 className="text-3xl font-bold font-['Inter'] text-white mb-2">
             Theekshana Gimhan
           </h1>
           <h2 className="text-lg font-semibold font-['Inter'] text-[#D8ECF8] mb-3">
-            solution architect & automation engineer
+            Engineering Lead · SaaS &amp; Cloud
           </h2>
           <p className="text-sm text-white/80 font-['Inter'] leading-relaxed">
-            Transforming business needs into intelligent, scalable software solutions
+            I build and run multi-tenant SaaS products, from architecture to production.
           </p>
         </div>
       </div>

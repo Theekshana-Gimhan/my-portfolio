@@ -2,11 +2,11 @@
  * Project data model and list
  * ---------------------------
  * How to add a project:
- * - Prefer local images for performance: copy originals into `src/assets/` (e.g., project1.jpg)
- * - Run: npm run optimize:images (generates responsive variants + manifest)
- * - Use the original filename in `image` and `gallery` (e.g., 'project1.jpg')
- *   The UI will resolve to the optimized assets via the manifest.
- * - Remote images (https://...) are also supported, but local is recommended.
+ * - Copy screenshots into `src/assets/` (for example `pro5/pro5s1.PNG`).
+ * - Run `npm run optimize:images` to generate responsive variants and the manifest.
+ * - Reference the original filenames in `image` and `gallery`.
+ * - Projects without public screenshots (private client systems) leave `image`
+ *   empty and set `placeholderNote`, which is shown in place of the screenshot.
  */
 
 export type Project = {
@@ -16,143 +16,123 @@ export type Project = {
   fullDescription: string;
   techStack: string[];
   features: string[];
-  image: string; // URL or local asset filename (e.g., 'myproject.jpg')
-  gallery?: string[]; // optional: URLs or local asset filenames
+  image?: string; // local asset filename (e.g. 'pro1/pro1s1.PNG') or URL
+  gallery?: string[];
+  placeholderNote?: string; // shown when there is no image
   liveUrl?: string;
   githubUrl?: string;
   tags?: string[];
 };
 
-/**
- * Real projects go here. Example template:
- * {
- *   id: 1,
- *   title: 'Your Project',
- *   description: 'One-liner for the card',
- *   fullDescription: 'Longer description for the modal',
- *   techStack: ['React', 'Node.js'],
- *   features: ['Feature A', 'Feature B'],
- *   image: 'project1.jpg', // place original at src/assets/project1.jpg and run optimizer
- *   gallery: ['project1.jpg', 'project1_screen2.jpg'],
- *   liveUrl: 'https://your-demo-url',
- *   githubUrl: 'https://github.com/you/your-repo',
- * }
- */
 export const projects: Project[] = [
   {
     id: 1,
-    title: 'AI Persona Simulator & Evaluator',
-    description: 'Interactive AI persona training with voice, real-time scoring, and customizable scenarios.',
+    title: 'Simpala HR',
+    description:
+      'Multi-tenant HR information system for Sri Lankan businesses: employees, leave, attendance and payroll with statutory calculations.',
     fullDescription:
-      'An interactive training simulation tool that generates AI personas for professional training scenarios using Google\'s Gemini AI. Voice-enabled conversations, real-time evaluation with detailed feedback, and cloud deployment for instant access.',
+      'Simpala HR is a multi-tenant HRIS built at MADLABS. Every company\'s data is isolated, and every query is scoped to the signed-in user\'s company. It covers the employee lifecycle from records to payslips, with payroll that calculates statutory deductions and take-home pay, and money handled with exact decimal arithmetic rather than floating point.',
+    techStack: ['TypeScript', 'Node.js', 'React', 'Prisma', 'PostgreSQL'],
+    features: [
+      'Company-scoped multi-tenancy',
+      'Employee directory and records',
+      'Leave requests and approvals',
+      'Attendance tracking',
+      'Payroll with statutory deductions and payslips',
+      'Document management',
+      'Role-based access control'
+    ],
+    image: 'pro4/pro4s1.PNG',
+    gallery: ['pro4/pro4s2.PNG', 'pro4/pro4s3.PNG', 'pro4/pro4s4.PNG'],
+    tags: ['HR', 'SaaS', 'Multi-tenant', 'Payroll']
+  },
+  {
+    id: 2,
+    title: 'KPI Management Platform',
+    description:
+      'Multi-tenant performance-management system, live in production, with tenant isolation enforced in the database.',
+    fullDescription:
+      'A KPI management platform built at MADLABS and running in production for a client. Organisations define KPIs, track progress and review performance. Tenant isolation is enforced by PostgreSQL row-level security, so one tenant can never read another\'s data even if application code has a bug. Screenshots are not shown because it is a private client system.',
+    techStack: ['C#', '.NET', 'PostgreSQL', 'Row-level security', 'Google Cloud'],
+    features: [
+      'KPI definition and tracking',
+      'Performance dashboards and reviews',
+      'Tenant isolation with PostgreSQL row-level security',
+      'Automated CI/CD deployments to Google Cloud',
+      'Live in production'
+    ],
+    placeholderNote: 'Private client system',
+    tags: ['KPI', 'SaaS', 'Multi-tenant', '.NET']
+  },
+  {
+    id: 3,
+    title: 'AI Persona Simulator',
+    description:
+      'Voice-based training simulator: practise calls with Gemini-generated personas and get scored feedback against your own criteria.',
+    fullDescription:
+      'A training environment for people whose job is talking to customers or students. You describe a scenario and difficulty, Gemini generates a realistic persona, and you hold a spoken mock call with it. A coach suggests what to say next, and when the call ends you get an overall score and per-criterion feedback.',
     techStack: [
       'React',
       'TypeScript',
       'Vite',
-      'Tailwind CSS',
-      'Framer Motion',
-      'Google Gemini AI',
+      'Google Gemini',
       'Web Speech API',
+      'Google Cloud TTS',
       'Docker',
-      'Google Cloud Run',
-
-      'jQuery',
-      'Chart.js'
+      'Google Cloud Run'
     ],
     features: [
-      'User authentication (ASP.NET Core Identity)',
-      'KPI CRUD management',
-      'Dashboard with charts and progress tracking',
-      'Data export (CSV, PDF)',
-      'Email notifications',
-      'Role-based access control'
+      'Configurable scenario, roles, difficulty and persona directives',
+      'Gemini-generated personas with structured JSON output',
+      'Spoken conversation with speech recognition and synthesis',
+      'Live coaching tips during the call',
+      'Scored report with per-criterion feedback',
+      'Downloadable reports and follow-up calls'
     ],
-    image: 'pro2/pro2s1.PNG',
-    gallery: ['pro2/pro2s2.PNG', 'pro2/pro2s3.PNG', 'pro2/pro2s4.PNG'],
-    // Add these when available
-    // liveUrl: 'https://your-live-url',
-    // githubUrl: 'https://github.com/your-username/KPI_Dashboard',
-    tags: ['Dashboard', 'KPIs', 'Charts', 'Reporting']
+    image: 'pro1/pro1s1.PNG',
+    gallery: ['pro1/pro1s2.PNG', 'pro1/pro1s3.PNG', 'pro1/pro1s4.PNG'],
+    githubUrl: 'https://github.com/Theekshana-Gimhan/ai-persona-simulator',
+    tags: ['AI', 'Gemini', 'Voice', 'Training']
   },
   {
-    id: 3,
-    title: 'FinTrack',
-    description: 'AI Studio app scaffold with local run and Gemini API integration.',
+    id: 4,
+    title: 'FinTrack AI',
+    description:
+      'AI-assisted personal finance tracker with budgets, spending reports and a Gemini-powered financial assistant.',
     fullDescription:
-      'FinTrack is an AI Studio app scaffold with straightforward local development: install dependencies, set a GEMINI_API_KEY in .env.local, and start the dev server. The repository documents pushing to an additional remote mirror and standard Node tooling.',
-    techStack: ['Node.js', 'Google Gemini API'],
+      'FinTrack AI tracks income and expenses, sets budgets and reports on spending trends. A Gemini-powered assistant answers questions about your finances, such as where most of your money went this month, and suggests budgets. A product finder scans an item to look for the best price.',
+    techStack: ['React', 'TypeScript', 'Vite', 'Google Gemini'],
     features: [
-      'Local development with npm',
-      'Environment-based API key configuration',
-      'Dev server run workflow'
+      'Income and expense tracking',
+      'Budgets',
+      'Spending reports and trends',
+      'AI financial assistant',
+      'AI product finder',
+      'Multiple currencies'
     ],
     image: 'pro3/pro3s1.PNG',
     gallery: ['pro3/pro3s2.PNG', 'pro3/pro3s3.PNG', 'pro3/pro3s4.PNG'],
-    // Add these when available
-    // liveUrl: 'https://your-live-url',
-    githubUrl: 'https://github.com/Mad-marketing-git/FinTrack',
-    tags: ['AI', 'Gemini', 'Scaffold']
+    tags: ['AI', 'Gemini', 'Finance']
   },
   {
-    id: 4,
-    title: 'EduConnect',
-    description: 'A modern online learning platform for interactive courses, quizzes, and progress tracking.',
+    id: 5,
+    title: 'Cloud Campus',
+    description:
+      'Team capstone: a scalable, cloud-native e-learning platform on AWS with serverless microservices and least-privilege IAM.',
     fullDescription:
-      'EduConnect is a full-featured online learning platform that enables educators to create interactive courses, manage quizzes, and track student progress. It features real-time chat, video lessons, and a responsive design for all devices.',
-    techStack: [
-      'React',
-      'Node.js',
-      'Express',
-      'MongoDB',
-      'Socket.io',
-      'Tailwind CSS',
-      'JWT Auth'
-    ],
+      'A university Cloud Computing capstone built as a team. The platform runs the open-source Chamilo learning-management system on EC2, extended with two serverless microservices we wrote ourselves, inside a custom VPC with a managed database, object storage, monitoring and least-privilege IAM.',
+    techStack: ['AWS', 'EC2', 'Lambda', 'API Gateway', 'RDS', 'S3', 'Python'],
     features: [
-      'Course creation and management',
-      'Interactive quizzes and auto-grading',
-      'Student progress tracking',
-      'Real-time chat and Q&A',
-      'Video lessons',
-      'Responsive/mobile-first design',
-      'Secure authentication'
+      'Custom VPC network design',
+      'Chamilo LMS on EC2',
+      'Two custom serverless microservices on Lambda and API Gateway',
+      'RDS database and S3 object storage',
+      'CloudWatch monitoring',
+      'Least-privilege IAM'
     ],
-    image: 'pro4/pro4s1.PNG',
-    gallery: ['pro4/pro4s2.PNG', 'pro4/pro4s3.PNG', 'pro4/pro4s4.PNG'],
-    // liveUrl: 'https://your-live-url',
-    // githubUrl: 'https://github.com/your-username/educonnect',
-    tags: ['EdTech', 'Learning', 'Realtime', 'Platform']
-  },
-  {
-    id: 4,
-    title: 'Simpala HR',
-    description: 'Comprehensive HR system with modular documentation, roadmap, and business requirements.',
-    fullDescription:
-      'Simpala HR is a robust HR management system for Sri Lankan businesses, featuring a detailed documentation suite: roadmap, technical specs, solution architecture, testing strategy, user personas, and compliance with local labor law. The project emphasizes transparency, modularity, and best practices in documentation and development.',
-    techStack: [
-      'TypeScript',
-      'Node.js',
-      'Modern Documentation Practices',
-      'CI/CD',
-      'Modular Architecture'
-    ],
-    features: [
-      'Comprehensive documentation index',
-      'Roadmap-driven development',
-      'Technical and solution architecture docs',
-      'Testing strategy and coverage',
-      'User personas and business requirements',
-      'Compliance with Sri Lankan labor law',
-      'Weekly project status updates',
-      'Clear document lifecycle and archiving',
-      'Contribution guidelines for docs'
-    ],
-    image: 'pro4/pro4s1.PNG',
-    gallery: ['pro4/pro4s2.PNG', 'pro4/pro4s3.PNG', 'pro4/pro4s4.PNG'],
-    // Add these when available
-    // liveUrl: 'https://your-live-url',
-    // githubUrl: 'https://github.com/your-username/simpala-hr',
-    tags: ['HR', 'Documentation', 'Roadmap', 'Compliance']
+    placeholderNote: 'Architecture and code on GitHub',
+    githubUrl: 'https://github.com/Theekshana-Gimhan/cloud-campus',
+    tags: ['AWS', 'Serverless', 'Cloud', 'University']
   }
 ];
 

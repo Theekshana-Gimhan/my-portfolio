@@ -1,12 +1,11 @@
 
 import { useState } from 'react';
+import { socialLinks } from '../../../data/profile';
 
 /**
  * ContactSection Component
- * ============    // Your WhatsApp number (replace with your actual WhatsApp number)
-    // Format: country code + number (no + or spaces)
-    const whatsappNumber = "94758236366"; // Your actual WhatsApp number========
- * 
+ * ========================
+ *
  * Interactive contact form with social media links and animated form submission.
  * Features client-side validation, loading states, and responsive design.
  * 
@@ -144,7 +143,7 @@ ${formData.name}`;
             GET IN TOUCH
           </div>
           <h2 className="text-4xl lg:text-5xl font-bold font-['Inter'] bg-gradient-to-r from-white to-[#D8ECF8] bg-clip-text text-transparent">
-            Let's Create Together
+            Let's Talk
           </h2>
         </div>
 
@@ -170,7 +169,7 @@ ${formData.name}`;
                   Connect With Me
                 </h3>
                 <p className="text-white/70 text-lg leading-relaxed font-['Inter'] mb-8">
-                  Ready to bring your ideas to life? Let's discuss your next project and create something extraordinary together.
+                  Want to talk about SaaS architecture, cloud infrastructure or a role on my team? Send a message on WhatsApp, or reach me on LinkedIn.
                 </p>
               </div>
 
@@ -181,20 +180,14 @@ ${formData.name}`;
                 Each icon has platform-specific glow colors and animations.
               */}
               <div className="flex flex-wrap gap-4">
-                {[  /* Social media data array with platform-specific styling */
-                  { name: 'Email', icon: 'ph ph-envelope', link: 'mailto:theekshana@example.com', glow: 'hover:shadow-red-500/20' },
-                  { name: 'LinkedIn', icon: 'ph ph-linkedin-logo', link: 'https://linkedin.com', glow: 'hover:shadow-blue-500/20' },
-                  { name: 'GitHub', icon: 'ph ph-github-logo', link: 'https://github.com', glow: 'hover:shadow-purple-500/20' },
-                  { name: 'Twitter', icon: 'ph ph-twitter-logo', link: 'https://twitter.com', glow: 'hover:shadow-cyan-500/20' },
-                  { name: 'Dribbble', icon: 'ph ph-dribbble-logo', link: 'https://dribbble.com', glow: 'hover:shadow-pink-500/20' },
-                  { name: 'Behance', icon: 'ph ph-behance-logo', link: 'https://behance.net', glow: 'hover:shadow-blue-600/20' }
-                ].map((social, index) => (
+                {socialLinks.map((social, index) => (
                   <a
                     key={social.name}
-                    href={social.link}
+                    href={social.url}
                     target="_blank"
                     rel="noopener noreferrer" /* Security best practice */
-                    className={`w-14 h-14 bg-white/5 border border-white/20 rounded-2xl flex items-center justify-center hover:border-[#D8ECF8]/40 hover:bg-[#D8ECF8]/10 hover:-translate-y-1 hover:shadow-lg ${social.glow} transition-all duration-300 cursor-pointer group animate-on-scroll opacity-0 translate-y-4`}
+                    aria-label={social.name}
+                    className="w-14 h-14 bg-white/5 border border-white/20 rounded-2xl flex items-center justify-center hover:border-[#D8ECF8]/40 hover:bg-[#D8ECF8]/10 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#D8ECF8]/20 transition-all duration-300 cursor-pointer group animate-on-scroll opacity-0 translate-y-4"
                     style={{ 
                       /* Staggered animation delay for wave effect */
                       transitionDelay: `${index * 100}ms` 
@@ -219,14 +212,6 @@ ${formData.name}`;
                     <i className="ph ph-map-pin text-[#D8ECF8]"></i>
                   </div>
                   <span className="font-['Inter']">Colombo, Sri Lanka</span>
-                </div>
-                
-                {/* Availability Information */}
-                <div className="flex items-center space-x-4 text-white/70">
-                  <div className="w-10 h-10 bg-[#D8ECF8]/10 border border-[#D8ECF8]/20 rounded-lg flex items-center justify-center">
-                    <i className="ph ph-clock text-[#D8ECF8]"></i>
-                  </div>
-                  <span className="font-['Inter']">Available 24/7</span>
                 </div>
               </div>
             </div>

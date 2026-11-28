@@ -2,8 +2,32 @@
 import imageManifest from '../../../utils/imageManifest';
 import profilePicUrl from '../../../assets/profile_pic.jpg';
 // Icon components
-import { FiLayout, FiCloud, FiBox, FiGitBranch, FiSettings, FiBarChart2 } from 'react-icons/fi';
-import { SiDocker, SiKubernetes, SiPython, SiTerraform } from 'react-icons/si';
+import type { IconType } from 'react-icons';
+import { FiLayout } from 'react-icons/fi';
+import {
+  SiDocker,
+  SiDotnet,
+  SiGithubactions,
+  SiGooglecloud,
+  SiNodedotjs,
+  SiPostgresql,
+  SiReact,
+  SiTerraform,
+  SiTypescript
+} from 'react-icons/si';
+
+const skills: { name: string; Icon: IconType }[] = [
+  { name: 'System Architecture', Icon: FiLayout },
+  { name: 'Google Cloud', Icon: SiGooglecloud },
+  { name: 'Terraform', Icon: SiTerraform },
+  { name: 'GitHub Actions', Icon: SiGithubactions },
+  { name: 'Docker', Icon: SiDocker },
+  { name: 'TypeScript', Icon: SiTypescript },
+  { name: 'Node.js', Icon: SiNodedotjs },
+  { name: 'React', Icon: SiReact },
+  { name: 'PostgreSQL', Icon: SiPostgresql },
+  { name: '.NET', Icon: SiDotnet }
+];
 
 /**
  * AboutSection Component
@@ -81,7 +105,7 @@ export default function AboutSection() {
                             <source srcSet={info.srcsetWebp} type="image/webp" />
                             <img
                               src={info.jpg}
-                              alt="Theekshana Gimhan - Full Stack Developer"
+                              alt="Theekshana Gimhan"
                               className="w-full h-full object-cover object-top"
                             />
                           </>
@@ -93,7 +117,7 @@ export default function AboutSection() {
                       return (
                         <img
                           src={profilePicUrl}
-                          alt="Theekshana Gimhan - Full Stack Developer"
+                          alt="Theekshana Gimhan"
                           className="w-full h-full object-cover object-top"
                         />
                       );
@@ -114,18 +138,21 @@ export default function AboutSection() {
           */}
           <div className="animate-on-scroll opacity-0 translate-x-10 transition-all duration-1000 delay-200">
             {/* Section label with subtle styling */}
-            <div className="text-[#D8ECF8]/60 text-sm font-[\'Inter\'] tracking-wider mb-4">
+            <div className="text-[#D8ECF8]/60 text-sm font-['Inter'] tracking-wider mb-4">
               ABOUT ME
             </div>
             
             {/* Main heading with gradient text effect */}
-            <h2 className="text-4xl lg:text-5xl font-bold font-[\'Inter\'] mb-6 bg-gradient-to-r from-white to-[#D8ECF8] bg-clip-text text-transparent">
-              solution architect & automation engineer
+            <h2 className="text-4xl lg:text-5xl font-bold font-['Inter'] mb-6 bg-gradient-to-r from-white to-[#D8ECF8] bg-clip-text text-transparent">
+              Engineering Lead at MADLABS
             </h2>
-            
-            {/* Personal introduction paragraph */}
-            <p className="text-white/70 text-lg leading-relaxed mb-8 font-[\'Inter\']">
-              I specialize in transforming business needs into intelligent, scalable software solutions that empower organizations to adapt, innovate, and thrive in an ever-changing digital landscape. By combining deep technical expertise with a clear understanding of business objectives, we deliver solutions that not only meet today’s demands but also scale seamlessly for tomorrow’s opportunities.
+
+            {/* Personal introduction paragraphs */}
+            <p className="text-white/70 text-lg leading-relaxed mb-4 font-['Inter']">
+              I lead engineering at MADLABS, a software studio in Sri Lanka. I build and run multi-tenant SaaS products end to end: the architecture, the delivery, the cloud infrastructure and the team that ships them.
+            </p>
+            <p className="text-white/70 text-lg leading-relaxed mb-8 font-['Inter']">
+              My work covers a KPI management platform in production, an HR information system, a commission management system and AI products built on Google Gemini, all running on Google Cloud with Terraform and GitHub Actions.
             </p>
 
             {/* 
@@ -135,23 +162,9 @@ export default function AboutSection() {
               Each skill has a staggered delay to create a cascading effect.
             */}
             <div className="flex flex-wrap gap-6 mb-8">
-              {[
-                { name: 'System Architecture', Icon: FiLayout },
-                { name: 'Cloud (AWS)', Icon: FiCloud },
-                { name: 'Kubernetes', Icon: SiKubernetes },
-                { name: 'CI/CD', Icon: FiGitBranch },
-                { name: 'IaC (Terraform)', Icon: SiTerraform },
-                { name: 'Python', Icon: SiPython },
-                { name: 'Docker', Icon: SiDocker },
-                { name: 'Automation', Icon: FiSettings },
-                { name: 'Observability', Icon: FiBarChart2 }
-              ] /* 
-                Skills are mapped into individual badge components.
-                Each skill renders as an interactive card with hover effects,
-                Phosphor and react-icons components, and staggered entrance animations.
-              */.map((skill, index) => (
+              {skills.map(({ name, Icon }, index) => (
                 <div
-                  key={skill.name}
+                  key={name}
                   className="animate-on-scroll opacity-0 translate-y-4 transition-all duration-500 group cursor-pointer"
                   style={{ transitionDelay: `${(index + 1) * 100}ms` }}
                 >
@@ -159,14 +172,10 @@ export default function AboutSection() {
                   <div className="flex flex-col items-center space-y-2 p-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-[#D8ECF8]/40 hover:bg-[#D8ECF8]/5 hover:-translate-y-1 transition-all duration-300">
                     {/* Icon container with fixed dimensions for consistency */}
                     <div className="w-8 h-8 flex items-center justify-center text-[#D8ECF8]">
-                      {(() => {
-                        const Icon = (skill as any).Icon;
-                        if (!Icon) return null;
-                        return <Icon size={20} className="text-[#D8ECF8]" />;
-                      })()}
+                      <Icon size={20} className="text-[#D8ECF8]" />
                     </div>
                     {/* Skill name label */}
-                    <span className="text-xs font-[\'Inter\'] text-white/70">{skill.name}</span>
+                    <span className="text-xs font-['Inter'] text-white/70">{name}</span>
                   </div>
                 </div>
               ))}
@@ -192,7 +201,7 @@ export default function AboutSection() {
                   });
                 }
               }}
-              className="group relative px-8 py-3 bg-gradient-to-r from-[#D8ECF8]/20 to-[#D8ECF8]/10 border border-[#D8ECF8]/30 rounded-full font-[\'Inter\'] text-[#D8ECF8] hover:from-[#D8ECF8]/30 hover:to-[#D8ECF8]/20 hover:border-[#D8ECF8]/50 transition-all duration-300 cursor-pointer whitespace-nowrap"
+              className="group relative px-8 py-3 bg-gradient-to-r from-[#D8ECF8]/20 to-[#D8ECF8]/10 border border-[#D8ECF8]/30 rounded-full font-['Inter'] text-[#D8ECF8] hover:from-[#D8ECF8]/30 hover:to-[#D8ECF8]/20 hover:border-[#D8ECF8]/50 transition-all duration-300 cursor-pointer whitespace-nowrap"
             >
               {/* Button text with higher z-index to stay above hover overlay */}
               <span className="relative z-10">View My Work</span>
