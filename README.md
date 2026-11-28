@@ -1,68 +1,47 @@
-# My Portfolio
+# Portfolio
 
-This is a portfolio website built with React, TypeScript, and Tailwind CSS. It is a single-page application that showcases my projects and skills.
+My personal portfolio: a single-page site showing selected projects, each with a gallery, tech stack and feature list.
 
-## Features
+**Live site:** https://theekshana-gimhan.github.io/my-portfolio/
 
-*   **React:** A popular JavaScript library for building user interfaces.
-*   **TypeScript:** A typed superset of JavaScript that compiles to plain JavaScript.
-*   **Tailwind CSS:** A utility-first CSS framework for rapidly building custom designs.
-*   **Vite:** A fast build tool that provides a quick development experience.
-*   **i18next:** An internationalization framework for React.
-*   **@splinetool/react-spline:** A React wrapper for Spline, a 3D design tool.
-*   **Phosphor Icons:** A flexible icon family for interfaces.
+## Featured projects
 
-## Getting Started
+- **AI Persona Simulator:** voice-based training calls with Gemini-generated personas and scored feedback
+- **FinTrack:** AI-assisted personal finance tracker
+- **EduConnect:** education platform
+- **Simpala HR:** multi-tenant HR information system
 
-To get a local copy up and running, follow these simple steps.
+## Tech
 
-### Prerequisites
+- React 19, TypeScript, Vite
+- Tailwind CSS
+- i18next for translations
+- Spline for 3D elements, Phosphor Icons
+- A build-time image optimiser that generates responsive variants and a manifest
+- GitHub Actions deploying to GitHub Pages
 
-*   Node.js (v18.x or later)
-*   npm
+## Run locally
 
-### Installation
+Requires Node.js 18 or later.
 
-1.  Clone the repo
-    ```sh
-    git clone https://github.com/your_username_/your_repository.git
-    ```
-2.  Install NPM packages
-    ```sh
-    npm install
-    ```
-
-### Running the Application
-
-```sh
+```bash
+npm install
 npm run dev
 ```
 
-This will start the development server at `http://localhost:3000`.
+| Script | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production into `out/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run optimize:images` | Generate responsive image variants and `src/assets/image-manifest.json` |
 
-## Available Scripts
+## Adding a project
 
-*   `npm run dev`: Starts the development server.
-*   `npm run build`: Builds the application for production.
-*   `npm run preview`: Serves the production build locally.
-*   `npm run optimize:profile`: Optimizes the profile picture.
-*   `npm run optimize:images`: Optimizes all images.
+1. Copy screenshots into `src/assets/`.
+2. Run `npm run optimize:images`.
+3. Add an entry to `src/data/projects.ts`, using the original filenames for `image` and `gallery`.
 
 ## Deployment
 
-This project can be deployed to GitHub Pages. For more information, see `README-GH-PAGES.md`.
-
-## Contributing
-
-Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
-
-Don't forget to give the project a star! Thanks again!
-
-1.  Fork the Project
-2.  Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3.  Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4.  Push to the Branch (`git push origin feature/AmazingFeature`)
-5.  Open a Pull Request
-
+Every push to `master` runs `.github/workflows/deploy.yml`. It optimises the images, builds with `BASE_PATH=/my-portfolio/`, and publishes `out/` to the `gh-pages` branch. See `README-GH-PAGES.md` for details.
