@@ -9,7 +9,7 @@ My personal portfolio: a single-page site showing selected projects, each with a
 - **AI Persona Simulator:** voice-based training calls with Gemini-generated personas and scored feedback
 - **FinTrack:** AI-assisted personal finance tracker
 - **EduConnect:** education platform
-- **Simpala HR:** multi-tenant HR information system
+- **HR Information System:** multi-tenant HRIS with payroll
 
 ## Tech
 
