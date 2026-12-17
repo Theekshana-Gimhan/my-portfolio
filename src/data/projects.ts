@@ -31,7 +31,7 @@ export const projects: Project[] = [
     description:
       'Multi-tenant HR information system for Sri Lankan businesses: employees, leave, attendance and payroll with statutory calculations.',
     fullDescription:
-      'A multi-tenant HRIS built at MADLABS, not yet publicly named. Every company\'s data is isolated, and every query is scoped to the signed-in user\'s company. It covers the employee lifecycle from records to payslips, with payroll that calculates statutory deductions and take-home pay, and money handled with exact decimal arithmetic rather than floating point.',
+      'A multi-tenant HRIS built at MADLABS, not yet publicly named. Every company\'s data is isolated, and every query is scoped to the signed-in user\'s company. It covers the employee lifecycle from records to payslips, with payroll that calculates statutory deductions and take-home pay, and money handled with exact decimal arithmetic rather than floating point. Screenshots are not shown because it is a private company product.',
     techStack: ['TypeScript', 'Node.js', 'React', 'Prisma', 'PostgreSQL'],
     features: [
       'Company-scoped multi-tenancy',
@@ -42,8 +42,7 @@ export const projects: Project[] = [
       'Document management',
       'Role-based access control'
     ],
-    image: 'pro4/pro4s1.PNG',
-    gallery: ['pro4/pro4s2.PNG', 'pro4/pro4s3.PNG', 'pro4/pro4s4.PNG'],
+    placeholderNote: 'Private company product',
     tags: ['HR', 'SaaS', 'Multi-tenant', 'Payroll']
   },
   {
