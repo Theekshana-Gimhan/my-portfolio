@@ -5,6 +5,7 @@ import profilePicUrl from '../../../assets/profile_pic.jpg';
 import type { IconType } from 'react-icons';
 import { FiLayout } from 'react-icons/fi';
 import {
+  SiCloudflare,
   SiDocker,
   SiDotnet,
   SiGithubactions,
@@ -17,11 +18,12 @@ import {
 } from 'react-icons/si';
 
 const skills: { name: string; Icon: IconType }[] = [
-  { name: 'System Architecture', Icon: FiLayout },
   { name: 'Google Cloud', Icon: SiGooglecloud },
   { name: 'Terraform', Icon: SiTerraform },
-  { name: 'GitHub Actions', Icon: SiGithubactions },
   { name: 'Docker', Icon: SiDocker },
+  { name: 'GitHub Actions', Icon: SiGithubactions },
+  { name: 'Cloudflare', Icon: SiCloudflare },
+  { name: 'System Architecture', Icon: FiLayout },
   { name: 'TypeScript', Icon: SiTypescript },
   { name: 'Node.js', Icon: SiNodedotjs },
   { name: 'React', Icon: SiReact },
@@ -144,15 +146,15 @@ export default function AboutSection() {
             
             {/* Main heading with gradient text effect */}
             <h2 className="text-4xl lg:text-5xl font-bold font-['Inter'] mb-6 bg-gradient-to-r from-white to-[#D8ECF8] bg-clip-text text-transparent">
-              Engineering Lead at MADLABS
+              Associate Solution Architect at MADLABS
             </h2>
 
             {/* Personal introduction paragraphs */}
             <p className="text-white/70 text-lg leading-relaxed mb-4 font-['Inter']">
-              I lead engineering at MADLABS, a software studio in Sri Lanka. I build and run multi-tenant SaaS products end to end: the architecture, the delivery, the cloud infrastructure and the team that ships them.
+              I&apos;m an Associate Solution Architect at MADLABS, a software studio in Sri Lanka. I design, automate, and operate multi-tenant SaaS products end to end—owning Google Cloud infrastructure in Terraform, Docker, GitHub Actions CI/CD, and Cloudflare while coordinating delivery across a 6-developer team.
             </p>
             <p className="text-white/70 text-lg leading-relaxed mb-8 font-['Inter']">
-              My work covers a KPI management platform in production, an HR information system, a commission management system and AI products built on Google Gemini, all running on Google Cloud with Terraform and GitHub Actions.
+              My work covers a KPI management platform in production, an HR information system, a commission management system, an end-to-end commercial web application for a UK client, and AI products built on Google Gemini.
             </p>
 
             {/* 

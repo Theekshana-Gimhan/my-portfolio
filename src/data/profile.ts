@@ -35,9 +35,9 @@ export const navItems: NavItem[] = [
 ];
 
 export const focusAreas: string[] = [
-  'Multi-tenant SaaS architecture',
-  'Google Cloud and Terraform',
+  'Cloud & Terraform (GCP, AWS, Cloudflare)',
   'CI/CD and release engineering',
-  'AI product features with Gemini',
-  'Engineering leadership and delivery'
+  'Multi-tenant SaaS architecture',
+  'Full-stack delivery (TypeScript, .NET)',
+  'AI product features with Gemini'
 ];

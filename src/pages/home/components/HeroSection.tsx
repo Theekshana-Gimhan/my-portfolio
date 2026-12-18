@@ -62,9 +62,9 @@
       <div className="absolute inset-y-0 left-0 flex-col justify-center items-start hidden sm:flex z-[25] pl-12 lg:pl-24">
         <div className="text-left max-w-md bg-black/40 backdrop-blur-sm rounded-2xl p-8 mt-auto mb-auto">
           <h1 className="text-lg font-semibold font-['Inter'] text-[#D8ECF8]/80 mb-4">Theekshana Gimhan</h1>
-          <h2 className="text-5xl font-bold font-['Inter'] text-white mb-3 leading-tight whitespace-nowrap">Engineering Lead</h2>
-          <h2 className="text-5xl font-bold font-['Inter'] mb-4 leading-tight bg-gradient-to-r from-[#1de9b6] via-[#00bcd4] to-[#1976d2] text-transparent bg-clip-text">SaaS &amp; Cloud</h2>
-          <p className="text-2xl text-white/80 font-['Inter'] leading-relaxed">I build and run multi-tenant SaaS products, from architecture to production.</p>
+          <h2 className="text-5xl font-bold font-['Inter'] text-white mb-3 leading-tight whitespace-nowrap">Cloud &amp; DevOps</h2>
+          <h2 className="text-5xl font-bold font-['Inter'] mb-4 leading-tight bg-gradient-to-r from-[#1de9b6] via-[#00bcd4] to-[#1976d2] text-transparent bg-clip-text">Full-Stack SaaS</h2>
+          <p className="text-2xl text-white/80 font-['Inter'] leading-relaxed">Associate Solution Architect building and running multi-tenant SaaS products from Terraform to production.</p>
           <div className="mt-6">
             <button
               onClick={scrollToContact}
@@ -117,10 +117,10 @@
             Theekshana Gimhan
           </h1>
           <h2 className="text-lg font-semibold font-['Inter'] text-[#D8ECF8] mb-3">
-            Engineering Lead · SaaS &amp; Cloud
+            Cloud, DevOps &amp; Full-Stack · Associate Solution Architect
           </h2>
           <p className="text-sm text-white/80 font-['Inter'] leading-relaxed">
-            I build and run multi-tenant SaaS products, from architecture to production.
+            I design, automate, and run multi-tenant SaaS products from Terraform to production.
           </p>
         </div>
       </div>

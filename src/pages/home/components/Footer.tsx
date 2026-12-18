@@ -37,7 +37,7 @@ export default function Footer() {
               Theekshana Gimhan
             </div>
             <p className="text-white/60 leading-relaxed font-['Inter'] mb-6">
-              Engineering lead at MADLABS, building and running multi-tenant SaaS products on Google Cloud.
+              Associate Solution Architect at MADLABS, automating and running multi-tenant SaaS products on Google Cloud.
             </p>
             <div className="flex space-x-4">
               {socialLinks.map((social) => (
